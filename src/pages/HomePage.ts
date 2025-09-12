@@ -1,16 +1,19 @@
-import { Page, expect } from "@playwright/test";
+import { Page } from "@playwright/test";
+import ContactPage from "./ContactPage";
 
-export default class Homepage {
+export default class HomePage {
+  readonly page: Page;
 
-  private readonly serviceTitleLocator = "Service";
-
-  constructor(private page: Page) {
-
-
+  constructor(page: Page) {
+    this.page = page;
   }
 
-  async expectServiceTitleToBeVisible(){
-    await expect(this.page.getByTitle(this.serviceTitleLocator)).toBeVisible({timeout: 10000});
+  async navigateToContactTab(): Promise<ContactPage> {
+    await this.page.click('text=Contacts');
+    return new ContactPage(this.page);  // ✅ return instance
   }
 
+  async expectServiceTitleToBeVisible() {
+    await this.page.waitForSelector("text=Service");
+  }
 }

@@ -1,6 +1,6 @@
 // Include CryptoJS library (make sure to include it in your project)
 // You can download it from: https://cryptojs.gitbook.io/docs/
-let CryptoJSUtil = require("crypto-js");
+import CryptoJSUtil from "crypto-js";
 
 // Get the SALT from the system environment variable
   const SALT = process.env.SALT || "defaultSALT";
